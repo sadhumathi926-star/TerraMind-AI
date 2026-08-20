@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TerraMind AI | Understand Earth. Explore Everything.</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- =========================
+         EARTH BACKGROUND
+    ========================== -->
+
+    <div class="space-background">
+
+        <div class="stars"></div>
+
+        <div class="earth-glow"></div>
+
+        <div class="earth">
+            <div class="earth-surface"></div>
+            <div class="cloud cloud-one"></div>
+            <div class="cloud cloud-two"></div>
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         MAIN APPLICATION
+    ========================== -->
+
+    <main class="app-container">
+
+        <!-- HEADER -->
+
+        <header class="top-bar">
+
+            <div class="brand">
+
+                <div class="brand-earth">
+                    🌍
+                </div>
+
+                <div class="brand-text">
+
+                    <h1>TerraMind AI</h1>
+
+                    <p>
+                        Understand Earth. Explore Everything.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="status">
+
+                <span class="status-dot"></span>
+
+                <span>Earth Explorer Online</span>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             WELCOME SECTION
+        ========================== -->
+
+        <section class="welcome-section">
+
+            <div class="welcome-icon">
+                🌎
+            </div>
+
+            <h2>
+                Welcome, Explorer!
+            </h2>
+
+            <p>
+                Discover the wonders of our planet with TerraMind AI.
+                Ask anything about Earth, nature, climate, oceans,
+                mountains, life and beyond.
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             TOPIC BUTTONS
+        ========================== -->
+
+        <section class="topic-section">
+
+            <div class="section-title">
+                <span>Explore Earth</span>
+            </div>
+
+
+            <div class="topic-grid">
+
+                <button class="topic-btn"
+                        data-question="Explain the structure of Earth.">
+                    🌍
+                    <span>Earth Structure</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain how volcanoes work.">
+                    🌋
+                    <span>Volcanoes</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Tell me interesting facts about Earth's oceans.">
+                    🌊
+                    <span>Oceans</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="How are mountains formed?">
+                    🏔️
+                    <span>Mountains</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Tell me about Earth's forests and their importance.">
+                    🌳
+                    <span>Forests</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Tell me about wildlife and biodiversity on Earth.">
+                    🐘
+                    <span>Wildlife</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain Earth's weather and climate.">
+                    🌦️
+                    <span>Weather & Climate</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain climate change and its effects on Earth.">
+                    🌡️
+                    <span>Climate Change</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain Earth's water resources.">
+                    💧
+                    <span>Water Resources</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain agriculture and its relationship with Earth.">
+                    🌱
+                    <span>Agriculture</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Tell me about cities and population on Earth.">
+                    🏙️
+                    <span>Cities & Population</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain Earth's geography.">
+                    🗺️
+                    <span>Geography</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain the relationship between Earth and the Moon.">
+                    🌙
+                    <span>Earth & Moon</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain the relationship between Earth and the Sun.">
+                    ☀️
+                    <span>Earth & Sun</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain Earth's magnetic field.">
+                    🧲
+                    <span>Magnetic Field</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain Earth's atmosphere.">
+                    🌌
+                    <span>Atmosphere</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain how satellites are used to study Earth.">
+                    🛰️
+                    <span>Satellites</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain natural disasters that occur on Earth.">
+                    🌪️
+                    <span>Natural Disasters</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain how asteroids can affect Earth.">
+                    ☄️
+                    <span>Asteroids</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain evolution and life on Earth.">
+                    🧬
+                    <span>Evolution & Life</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain the development of human civilization on Earth.">
+                    🧑‍🤝‍🧑
+                    <span>Human Civilization</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain pollution and its effects on Earth.">
+                    ♻️
+                    <span>Pollution</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain renewable energy and its importance.">
+                    🔋
+                    <span>Renewable Energy</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain conservation and protecting Earth's ecosystems.">
+                    🌳
+                    <span>Conservation</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain sea-level rise and its causes.">
+                    🌊
+                    <span>Sea-Level Rise</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain glaciers and their importance to Earth.">
+                    🧊
+                    <span>Glaciers</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Tell me about Earth's deserts.">
+                    🏜️
+                    <span>Deserts</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain rainfall and the water cycle.">
+                    🌧️
+                    <span>Rainfall</span>
+                </button>
+
+
+                <button class="topic-btn"
+                        data-question="Explain wildfires and their effects on ecosystems.">
+                    🔥
+                    <span>Wildfires</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             CHAT AREA
+        ========================== -->
+
+        <section class="chat-section">
+
+            <div class="chat-header">
+
+                <div>
+                    <span class="chat-icon">🌍</span>
+
+                    <div>
+                        <h3>Talk to TerraMind</h3>
+
+                        <p>
+                            Ask your question in English or Tanglish
+                        </p>
+                    </div>
+                </div>
+
+                <button id="clearChatBtn">
+                    Clear
+                </button>
+
+            </div>
+
+
+            <div id="chatBox" class="chat-box">
+
+                <div class="message bot-message">
+
+                    <div class="message-avatar">
+                        🌍
+                    </div>
+
+                    <div class="message-content">
+
+                        <span class="message-name">
+                            TerraMind AI
+                        </span>
+
+                        <p>
+                            Hey Explorer! 🌎
+                            Enna Earth topic explore panna pora?
+                            English or Tanglish-la ketkalaam!
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 TYPING INDICATOR
+            ========================== -->
+
+            <div id="typingIndicator" class="typing-indicator hidden">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+                <p>TerraMind is thinking...</p>
+
+            </div>
+
+
+            <!-- =========================
+                 INPUT AREA
+            ========================== -->
+
+            <div class="input-area">
+
+                <textarea
+                    id="messageInput"
+                    placeholder="Ask TerraMind about Earth... 🌍"
+                    rows="1"
+                ></textarea>
+
+
+                <button id="sendBtn" class="send-btn">
+
+                    <span>➤</span>
+
+                </button>
+
+            </div>
+
+
+            <p class="input-hint">
+                Press Enter to send • Shift + Enter for a new line
+            </p>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <span>🌍 TerraMind AI</span>
+
+            <span>•</span>
+
+            <span>Explore. Learn. Understand.</span>
+
+        </footer>
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

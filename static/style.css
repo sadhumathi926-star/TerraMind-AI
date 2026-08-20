@@ -1,0 +1,1150 @@
+/* ============================================
+   TERRAMIND AI
+   EARTH-THEMED INTERFACE
+============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;600;700&display=swap');
+
+
+/* ============================================
+   GLOBAL
+============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+:root {
+    --space: #030b16;
+    --space-light: #071a2d;
+
+    --earth-blue: #168aad;
+    --ocean-blue: #0b6e99;
+    --deep-blue: #064663;
+
+    --earth-green: #2d8a5b;
+    --forest-green: #176b4a;
+
+    --cloud: #eaf7ff;
+
+    --text: #f2fbff;
+    --muted: #9bb6c8;
+
+    --glass: rgba(7, 25, 42, 0.72);
+    --border: rgba(111, 211, 255, 0.20);
+
+    --glow: rgba(30, 174, 230, 0.35);
+}
+
+
+body {
+    min-height: 100vh;
+
+    font-family: "Inter", sans-serif;
+
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            circle at 50% 15%,
+            rgba(20, 112, 160, 0.22),
+            transparent 35%
+        ),
+        linear-gradient(
+            145deg,
+            #020711,
+            #041322 50%,
+            #020711
+        );
+
+    overflow-x: hidden;
+}
+
+
+/* ============================================
+   SPACE BACKGROUND
+============================================ */
+
+.space-background {
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: -1;
+}
+
+
+/* Stars */
+
+.stars,
+.stars::before,
+.stars::after {
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    content: "";
+}
+
+
+.stars {
+    top: 10%;
+    left: 20%;
+
+    box-shadow:
+        80px 30px white,
+        160px 100px rgba(255,255,255,.7),
+        280px 40px rgba(255,255,255,.5),
+        390px 160px white,
+        510px 70px rgba(255,255,255,.6),
+        640px 210px white,
+        760px 90px rgba(255,255,255,.7),
+        900px 180px white,
+        1040px 60px rgba(255,255,255,.6),
+        1170px 250px white,
+        1280px 120px rgba(255,255,255,.6),
+        1400px 300px white;
+    
+    animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+
+@keyframes twinkle {
+
+    from {
+        opacity: .35;
+    }
+
+    to {
+        opacity: .9;
+    }
+}
+
+
+/* ============================================
+   EARTH BACKGROUND GLOBE
+============================================ */
+
+.earth {
+    position: absolute;
+
+    width: 420px;
+    height: 420px;
+
+    right: -160px;
+    top: 80px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #62d8ff 0%,
+            #168aad 35%,
+            #075985 65%,
+            #031e35 100%
+        );
+
+    box-shadow:
+        0 0 70px rgba(35, 183, 245, .30),
+        0 0 160px rgba(22, 138, 173, .18);
+
+    opacity: .48;
+
+    animation: earthFloat 12s ease-in-out infinite;
+}
+
+
+@keyframes earthFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(3deg);
+    }
+}
+
+
+/* Earth land */
+
+.earth-surface {
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse at 25% 35%,
+            rgba(65, 160, 94, .85) 0 8%,
+            transparent 9%
+        ),
+        radial-gradient(
+            ellipse at 60% 25%,
+            rgba(52, 145, 82, .75) 0 11%,
+            transparent 12%
+        ),
+        radial-gradient(
+            ellipse at 55% 70%,
+            rgba(45, 138, 91, .85) 0 14%,
+            transparent 15%
+        ),
+        radial-gradient(
+            ellipse at 78% 55%,
+            rgba(48, 145, 86, .65) 0 9%,
+            transparent 10%
+        );
+}
+
+
+/* Clouds */
+
+.cloud {
+    position: absolute;
+
+    height: 35px;
+
+    border-radius: 50px;
+
+    background: rgba(238, 251, 255, .55);
+
+    filter: blur(3px);
+}
+
+
+.cloud-one {
+    width: 150px;
+
+    top: 110px;
+    left: 30px;
+
+    transform: rotate(-12deg);
+}
+
+
+.cloud-two {
+    width: 120px;
+
+    bottom: 90px;
+    right: 30px;
+
+    transform: rotate(10deg);
+}
+
+
+/* ============================================
+   MAIN CONTAINER
+============================================ */
+
+.app-container {
+
+    width: min(1100px, 94%);
+
+    margin: 30px auto;
+
+    padding: 24px;
+
+    border:
+
+        1px solid var(--border);
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(4, 20, 34, .88),
+            rgba(3, 14, 25, .78)
+        );
+
+    backdrop-filter: blur(24px);
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.45),
+        inset 0 1px rgba(255,255,255,.04);
+}
+
+
+/* ============================================
+   HEADER
+============================================ */
+
+.top-bar {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-bottom: 22px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+}
+
+
+.brand-earth {
+
+    width: 54px;
+    height: 54px;
+
+    display: grid;
+
+    place-items: center;
+
+    font-size: 32px;
+
+    border-radius: 50%;
+
+    background: rgba(15, 119, 164, .18);
+
+    box-shadow:
+        0 0 25px rgba(22, 138, 173, .25);
+}
+
+
+.brand-text h1 {
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size: 22px;
+
+    letter-spacing: 1px;
+}
+
+
+.brand-text p {
+
+    margin-top: 4px;
+
+    font-size: 12px;
+
+    color: var(--muted);
+}
+
+
+.status {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 12px;
+
+    color: #9dd8bd;
+}
+
+
+.status-dot {
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #49d18b;
+
+    box-shadow: 0 0 12px #49d18b;
+
+    animation: statusPulse 2s infinite;
+}
+
+
+@keyframes statusPulse {
+
+    50% {
+        opacity: .45;
+        transform: scale(.8);
+    }
+}
+
+
+/* ============================================
+   WELCOME
+============================================ */
+
+.welcome-section {
+
+    text-align: center;
+
+    padding: 38px 20px 30px;
+}
+
+
+.welcome-icon {
+
+    font-size: 54px;
+
+    margin-bottom: 12px;
+
+    animation: welcomeEarth 4s ease-in-out infinite;
+}
+
+
+@keyframes welcomeEarth {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(3deg);
+    }
+}
+
+
+.welcome-section h2 {
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size: clamp(24px, 4vw, 34px);
+
+    margin-bottom: 12px;
+}
+
+
+.welcome-section p {
+
+    max-width: 680px;
+
+    margin: auto;
+
+    line-height: 1.7;
+
+    font-size: 14px;
+
+    color: var(--muted);
+}
+
+
+/* ============================================
+   TOPIC SECTION
+============================================ */
+
+.topic-section {
+
+    margin-bottom: 30px;
+}
+
+
+.section-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 14px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #b8eaff;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+}
+
+
+.section-title::before {
+
+    content: "🌍";
+
+    font-size: 16px;
+}
+
+
+.topic-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(145px, 1fr));
+
+    gap: 10px;
+}
+
+
+.topic-btn {
+
+    min-height: 78px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(12, 52, 72, .65),
+            rgba(4, 27, 43, .7)
+        );
+
+    color: var(--text);
+
+    cursor: pointer;
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+
+.topic-btn:hover {
+
+    transform:
+        translateY(-5px)
+        scale(1.02);
+
+    border-color:
+        rgba(87, 210, 255, .55);
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(19, 101, 132, .65),
+            rgba(6, 45, 64, .8)
+        );
+
+    box-shadow:
+        0 10px 28px rgba(0, 160, 220, .14);
+}
+
+
+.topic-btn:active {
+
+    transform:
+        translateY(-1px)
+        scale(.98);
+}
+
+
+.topic-btn:first-letter {
+
+    font-size: 24px;
+}
+
+
+.topic-btn span {
+
+    font-size: 11px;
+
+    color: #b7d2df;
+}
+
+
+/* ============================================
+   CHAT SECTION
+============================================ */
+
+.chat-section {
+
+    overflow: hidden;
+
+    border: 1px solid var(--border);
+
+    border-radius: 22px;
+
+    background:
+        rgba(2, 13, 23, .7);
+}
+
+
+/* Chat header */
+
+.chat-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 16px 18px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+.chat-header > div {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.chat-icon {
+
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: rgba(22, 138, 173, .18);
+
+    font-size: 20px;
+}
+
+
+.chat-header h3 {
+
+    font-size: 14px;
+}
+
+
+.chat-header p {
+
+    margin-top: 3px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+}
+
+
+#clearChatBtn {
+
+    border: 1px solid var(--border);
+
+    background: transparent;
+
+    color: #9bb6c8;
+
+    padding: 8px 13px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition: .2s ease;
+}
+
+
+#clearChatBtn:hover {
+
+    color: white;
+
+    border-color: rgba(255,255,255,.35);
+
+    background: rgba(255,255,255,.05);
+}
+
+
+/* ============================================
+   CHAT BOX
+============================================ */
+
+.chat-box {
+
+    height: 390px;
+
+    overflow-y: auto;
+
+    padding: 20px;
+
+    scroll-behavior: smooth;
+}
+
+
+.chat-box::-webkit-scrollbar {
+
+    width: 6px;
+}
+
+
+.chat-box::-webkit-scrollbar-thumb {
+
+    background: rgba(81, 185, 225, .25);
+
+    border-radius: 20px;
+}
+
+
+/* Messages */
+
+.message {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-bottom: 18px;
+
+    animation: messageIn .35s ease;
+}
+
+
+@keyframes messageIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.message-avatar {
+
+    flex: 0 0 34px;
+
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: rgba(22, 138, 173, .18);
+}
+
+
+.message-content {
+
+    max-width: 78%;
+}
+
+
+.message-name {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 10px;
+
+    color: #76d7ff;
+}
+
+
+.message-content p {
+
+    padding: 12px 14px;
+
+    border: 1px solid var(--border);
+
+    border-radius:
+        5px 16px 16px 16px;
+
+    background:
+        rgba(12, 42, 58, .7);
+
+    line-height: 1.65;
+
+    font-size: 13px;
+
+    white-space: pre-wrap;
+}
+
+
+/* User message */
+
+.user-message {
+
+    justify-content: flex-end;
+}
+
+
+.user-message .message-content {
+
+    order: 1;
+
+    text-align: right;
+}
+
+
+.user-message .message-avatar {
+
+    order: 2;
+
+    background: rgba(45, 138, 91, .25);
+}
+
+
+.user-message .message-name {
+
+    color: #80dca7;
+}
+
+
+.user-message .message-content p {
+
+    text-align: left;
+
+    border-radius:
+        16px 5px 16px 16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(22, 138, 173, .8),
+            rgba(13, 93, 116, .8)
+        );
+
+    border-color:
+        rgba(93, 210, 246, .22);
+}
+
+
+/* ============================================
+   TYPING INDICATOR
+============================================ */
+
+.typing-indicator {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 0 20px 12px;
+}
+
+
+.typing-indicator span {
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: #5ed3f7;
+
+    animation: typing 1.2s infinite;
+}
+
+
+.typing-indicator span:nth-child(2) {
+
+    animation-delay: .15s;
+}
+
+
+.typing-indicator span:nth-child(3) {
+
+    animation-delay: .3s;
+}
+
+
+@keyframes typing {
+
+    0%,
+    60%,
+    100% {
+        transform: translateY(0);
+        opacity: .35;
+    }
+
+    30% {
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+}
+
+
+.typing-indicator p {
+
+    margin-left: 5px;
+
+    font-size: 10px;
+
+    color: var(--muted);
+}
+
+
+.hidden {
+
+    display: none;
+}
+
+
+/* ============================================
+   INPUT
+============================================ */
+
+.input-area {
+
+    display: flex;
+
+    gap: 10px;
+
+    padding: 12px;
+
+    margin: 0 14px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 17px;
+
+    background:
+        rgba(4, 25, 40, .8);
+}
+
+
+#messageInput {
+
+    flex: 1;
+
+    resize: none;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    max-height: 100px;
+
+    padding: 8px;
+}
+
+
+#messageInput::placeholder {
+
+    color: #668396;
+}
+
+
+.send-btn {
+
+    flex: 0 0 44px;
+
+    width: 44px;
+    height: 44px;
+
+    align-self: flex-end;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #168aad,
+            #2d8a5b
+        );
+
+    color: white;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 20px rgba(22, 138, 173, .25);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+
+.send-btn:hover {
+
+    transform:
+        translateY(-3px)
+        rotate(-3deg);
+
+    box-shadow:
+        0 10px 28px rgba(22, 138, 173, .4);
+}
+
+
+.send-btn:active {
+
+    transform: scale(.92);
+}
+
+
+.input-hint {
+
+    text-align: center;
+
+    padding: 8px 10px 14px;
+
+    color: #587183;
+
+    font-size: 9px;
+}
+
+
+/* ============================================
+   FOOTER
+============================================ */
+
+footer {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    padding-top: 20px;
+
+    color: #557487;
+
+    font-size: 10px;
+}
+
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+
+@media (max-width: 700px) {
+
+    .app-container {
+
+        width: 96%;
+
+        margin: 12px auto;
+
+        padding: 14px;
+
+        border-radius: 20px;
+    }
+
+
+    .top-bar {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+
+    .status {
+
+        align-self: flex-end;
+    }
+
+
+    .earth {
+
+        width: 280px;
+        height: 280px;
+
+        right: -140px;
+        top: 130px;
+    }
+
+
+    .topic-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .chat-box {
+
+        height: 430px;
+    }
+
+
+    .message-content {
+
+        max-width: 86%;
+    }
+}
+
+
+@media (max-width: 420px) {
+
+    .topic-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .topic-btn {
+
+        min-height: 70px;
+    }
+
+
+    .brand-text h1 {
+
+        font-size: 18px;
+    }
+
+
+    .welcome-section {
+
+        padding-top: 25px;
+    }
+}
